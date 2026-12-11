@@ -1,6 +1,6 @@
 # CLAUDE — Motion Reel 3D
 
-Um showreel de motion design 3D de 30 segundos. **[▶ claude-motion-reel-3d.mp4](claude-motion-reel-3d.mp4)** · 1920×1080 · 60 fps · estéreo
+Um showreel de motion design 3D de 30 segundos. **[▶ claude-motion-reel-3d.mp4](claude-motion-reel-3d.mp4)** · 1920×1080 · 60 fps · estéreo · 47 MB
 
 ![Quadros do reel](poster.jpg)
 
@@ -36,9 +36,12 @@ npx playwright install chromium
 pip install numpy scipy        # trilha
 ./build.sh                     # trilha → 1.800 quadros → claude-motion-reel-3d.mp4
 PREVIEW=1 ./build.sh           # prévia rápida, 1 sub-quadro por quadro
+CRF=18 ./build.sh              # encode de uma passagem com qualidade constante (~80 MB)
 ```
 
-Por padrão o Chromium abre uma janela dentro do `xvfb-run` e usa o llvmpipe do Mesa. Numa máquina sem GPU isso é 3–4× mais rápido que o SwiftShader. `GL=gpu` usa a GPU da máquina e `GL=swiftshader` roda em qualquer lugar. Num container de 4 CPUs sem GPU, o render completo leva uns 15 minutos. Se o render for interrompido, `RESUME=1 ./build.sh` continua de onde parou.
+Por padrão o Chromium abre uma janela dentro do `xvfb-run` e usa o llvmpipe do Mesa. Numa máquina sem GPU isso é 3–4× mais rápido que o SwiftShader. `GL=gpu` usa a GPU da máquina e `GL=swiftshader` roda em qualquer lugar. Num container de 4 CPUs sem GPU, os 1.800 quadros levam uns 21 minutos e o encode mais uns 3. Se o render for interrompido, `RESUME=1 ./build.sh` continua de onde parou.
+
+O encode padrão é H.264 em duas passagens a 12 Mb/s, a taxa que o YouTube recomenda para 1080p60, convertido com a matriz de cor BT.709.
 
 Para assistir ao vivo, sirva a pasta (por exemplo `npx serve .`) e abra `index.html`. **Espaço** pausa, **← / →** avança um quadro e clicar navega.
 
